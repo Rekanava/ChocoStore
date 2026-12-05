@@ -8,6 +8,7 @@
 
     <!-- CSS utama website -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preload" as="image" href="assets/images/hero-chocolate.webp">
 </head>
 <body>
     <!-- ==================== NAVBAR ==================== -->
@@ -48,8 +49,10 @@
 
             <div class="hero-image">
                 <!-- Ganti file ini dengan foto hero milik toko -->
-                <img src="assets/images/hero-chocolate.png"
-                     alt="Aneka cokelat pilihan">
+                <img src="assets/images/hero-chocolate.webp"
+                     alt="Aneka cokelat pilihan"
+                     fetchpriority="high"
+                     decoding="async">
             </div>
         </section>
 
