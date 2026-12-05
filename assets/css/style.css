@@ -24,6 +24,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -639,11 +640,20 @@ button {
     text-align: center;
 }
 
-.remove-item {
+.quantity-control .remove-item {
+    width: auto;
+    height: auto;
+    margin-left: auto;
+    padding: 4px 0;
     border: 0;
+    border-radius: 0;
     background: transparent;
     color: #A05B45;
-    font-size: 11px;
+    font-size: 12px;
+}
+
+.quantity-control .remove-item:hover {
+    text-decoration: underline;
 }
 
 .cart-empty {

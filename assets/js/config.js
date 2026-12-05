@@ -13,5 +13,5 @@
 
 window.STORE_CONFIG = {
     storeName: "ChocoStore",
-    whatsappNumber: "6281234567890"
+    whatsappNumber: "628xxxxxxxxx"
 };

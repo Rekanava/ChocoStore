@@ -86,6 +86,9 @@
 
     // Tutup panel keranjang.
     function closeCart() {
+        if (document.activeElement && cartDrawer.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
         cartDrawer.classList.remove("open");
         cartDrawer.setAttribute("aria-hidden", "true");
 
@@ -98,6 +101,9 @@
 
     // Tutup seluruh panel/modal yang sedang terbuka.
     function closeAllPanels() {
+        if (document.activeElement && (cartDrawer.contains(document.activeElement) || checkoutModal.contains(document.activeElement))) {
+            document.activeElement.blur();
+        }
         cartDrawer.classList.remove("open");
         cartDrawer.setAttribute("aria-hidden", "true");
         checkoutModal.classList.remove("open");
