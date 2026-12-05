@@ -871,8 +871,8 @@ button {
 @media (max-width: 900px) {
     .hero {
         grid-template-columns: 0.9fr 1.1fr;
-        padding-right: 6%;
-        padding-left: 6%;
+        min-height: auto;
+        padding: 120px 6% 64px;
     }
 
     .hero-content h1 {
