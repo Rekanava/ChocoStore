@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Temukan cokelat favoritmu di ChocoStore.">
+    <title>ChocoStore — Cokelat Pilihan untuk Setiap Momen</title>
+
+    <!-- CSS utama website -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="navbar">
+        <a href="#" class="logo" aria-label="ChocoStore beranda">Choco<span>Store.</span></a>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="#beranda">Beranda</a>
+            <a href="#produk">Produk</a>
+            <a href="#tentang">Tentang</a>
+        </nav>
+
+        <!-- Tombol ini membuka panel keranjang melalui JavaScript -->
+        <button class="cart-button" id="openCartButton" type="button">
+            Keranjang <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="Buka navigasi" aria-expanded="false">
+            <span></span><span></span>
+        </button>
+    </header>
+
+    <main>
+        <!-- ==================== HERO ==================== -->
+        <section class="hero" id="beranda">
+            <div class="hero-content">
+                <p class="eyebrow">COKELAT PILIHAN</p>
+                <h1>Manis yang pas<br>untuk <span>harimu.</span></h1>
+                <p class="hero-description">
+                    Temukan cokelat favoritmu dan nikmati
+                    momen manis di setiap gigitan.
+                </p>
+                <a href="#produk" class="hero-button">
+                    Jelajahi Produk <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <!-- Ganti file ini dengan foto hero milik toko -->
+                <img src="assets/images/hero-chocolate.png"
+                     alt="Aneka cokelat pilihan">
+            </div>
+        </section>
+
+        <!-- ==================== INTRO / VALUE ==================== -->
+        <section class="intro-section" id="tentang">
+            <div>
+                <h2>Camilan sederhana,<br><em>rasa yang berkesan.</em></h2>
+            </div>
+            <p class="intro-copy">
+                Temukan pilihan cokelat untuk menemani waktu santai,
+                berbagi kebahagiaan, atau menjadi hadiah sederhana
+                untuk orang tersayang.
+            </p>
+        </section>
+
+        <!-- ==================== PRODUCT CATALOG ==================== -->
+        <section class="products-section" id="produk">
+            <div class="section-heading">
+                <div>
+                    <h2>Temukan favoritmu<span>.</span></h2>
+                </div>
+            </div>
+
+            <!-- Tombol kategori dibuat dari data kategori di products.js -->
+            <div class="category-bar" id="categoryBar">
+                <button class="category-toggle" id="categoryToggle" type="button"
+                        aria-expanded="false" aria-controls="categoryList">
+                    <span id="activeCategoryLabel">Filter: Semua</span>
+                    <span class="category-hamburger" aria-hidden="true"><span></span><span></span></span>
+                </button>
+                <div class="category-list" id="categoryList" aria-label="Filter kategori">
+                    <button class="category-button active" data-category="all" type="button">Semua</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Kartu produk dirender oleh JavaScript -->
+            </div>
+
+            <p class="empty-state hidden" id="emptyProducts">
+                Produk tidak ditemukan.
+            </p>
+        </section>
+
+        <!-- ==================== STORE INFORMATION ==================== -->
+        <section class="store-note">
+            <div>
+                <h2>Cara pesan<br><em>di ChocoStore.</em></h2>
+            </div>
+            <ol class="order-steps">
+                <li><strong>1. Pilih produk</strong> dan tekan tombol <strong>+</strong> untuk memasukkan ke keranjang.</li>
+                <li><strong>2. Lanjut ke Checkout</strong>, isi nama &amp; WhatsApp, lalu scan QRIS sesuai total.</li>
+                <li><strong>3. Kirim konfirmasi</strong> lewat WhatsApp agar pesananmu segera kami siapkan.</li>
+            </ol>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <a href="#" class="logo">Choco<span>Store.</span></a>
+        <p>Temukan momen manis di setiap pilihan.</p>
+        <small>© <span id="currentYear"></span> ChocoStore.</small>
+    </footer>
+
+    <!-- ==================== CART DRAWER ==================== -->
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja"
+           aria-hidden="true">
+        <div class="drawer-header">
+            <div>
+                <p class="eyebrow">PILIHANMU</p>
+                <h2>Keranjang</h2>
+            </div>
+            <button class="icon-button" id="closeCartButton" type="button"
+                    aria-label="Tutup keranjang">×</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <!-- Isi keranjang dirender oleh JavaScript -->
+        </div>
+
+        <div class="cart-empty" id="cartEmpty">
+            <span class="empty-icon">♡</span>
+            <p>Keranjangmu masih kosong.</p>
+            <button class="text-button" id="continueShoppingButton" type="button">
+                Lihat produk
+            </button>
+        </div>
+
+        <div class="cart-footer" id="cartFooter">
+            <div class="subtotal-row">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">Rp0</strong>
+            </div>
+            <p class="cart-disclaimer">Biaya akhir dikonfirmasi oleh admin toko.</p>
+            <button class="primary-button full-width" id="checkoutButton" type="button">
+                Lanjut ke Checkout <span>→</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <section class="checkout-modal" id="checkoutModal"
+             role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"
+             aria-hidden="true">
+        <div class="checkout-header">
+            <div>
+                <p class="eyebrow">RINGKASAN</p>
+                <h2 id="checkoutTitle">Checkout</h2>
+            </div>
+            <button class="icon-button" id="closeCheckoutButton" type="button"
+                    aria-label="Tutup checkout">×</button>
+        </div>
+
+        <div class="checkout-content">
+            <form id="checkoutForm" class="checkout-form">
+                <label for="customerName">Nama pembeli</label>
+                <input id="customerName" name="customerName" type="text"
+                       placeholder="Masukkan nama" required maxlength="60">
+
+                <label for="customerPhone">Nomor WhatsApp</label>
+                <input id="customerPhone" name="customerPhone" type="tel"
+                       placeholder="Contoh: 081234567890" required maxlength="20">
+
+                <label for="customerNote">Catatan (opsional)</label>
+                <textarea id="customerNote" name="customerNote" rows="3"
+                          placeholder="Contoh: ingin diambil sore hari"></textarea>
+            </form>
+
+            <div class="checkout-summary">
+                <h3>Ringkasan pesanan</h3>
+                <div id="checkoutItems"></div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <strong id="checkoutTotal">Rp0</strong>
+                </div>
+            </div>
+
+            <div class="payment-info">
+                <p class="eyebrow">PEMBAYARAN</p>
+                <h3>Pembayaran</h3>
+                <p>Silakan scan QRIS toko atau gunakan metode pembayaran lain yang disediakan admin.</p>
+                <div class="qris-frame">
+                    <img src="assets/images/qris.png" alt="QRIS toko"
+                         id="qrisImage" onerror="this.style.display='none'">
+                    <p id="qrisPlaceholder">QRIS toko akan ditampilkan di sini.</p>
+                </div>
+                <p class="payment-warning">
+                    QRIS yang ditampilkan merupakan QRIS statis. Masukkan nominal pembayaran sesuai total pesanan dan pastikan nama merchant benar.
+                </p>
+            </div>
+
+            <button class="primary-button full-width" id="sendOrderButton" type="button">
+                Konfirmasi melalui WhatsApp <span>↗</span>
+            </button>
+            <p class="form-hint" id="checkoutHint">
+                Pesanan belum terkirim sampai kamu menekan tombol kirim di WhatsApp.
+            </p>
+        </div>
+    </section>
+
+    <!-- Urutan script penting: konfigurasi dan data dimuat sebelum logika aplikasi -->
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/checkout.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

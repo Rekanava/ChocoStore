@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 630">
+<rect width="600" height="630" fill="#F0E6DA"/>
+<ellipse cx="300" cy="510" rx="170" ry="28" fill="#BDA58F" opacity=".35"/>
+<g transform="translate(155 105) rotate(-7 145 190)">
+<rect x="0" y="0" width="290" height="390" rx="18" fill="#76503D"/>
+<rect x="18" y="18" width="254" height="354" rx="12" fill="none" stroke="#F9EBDD" stroke-width="3" opacity=".8"/>
+<path d="M25 95 H265 M25 285 H265" stroke="#F9EBDD" stroke-width="2" opacity=".55"/>
+<text x="145" y="180" text-anchor="middle" fill="#FFF8EF" font-family="Georgia,serif" font-size="29">Choco</text>
+<text x="145" y="220" text-anchor="middle" fill="#FFF8EF" font-family="Georgia,serif" font-size="25">Selection</text>
+<text x="145" y="335" text-anchor="middle" fill="#FFF8EF" font-family="Arial,sans-serif" font-size="14">Dark Chocolate</text>
+</g>
+<text x="300" y="590" text-anchor="middle" fill="#76503D" font-family="Arial,sans-serif" font-size="16">Ganti dengan foto produk toko</text>
+</svg>
